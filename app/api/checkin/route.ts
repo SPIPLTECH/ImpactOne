@@ -5,6 +5,13 @@ import { getSessionFromRequest } from "@/lib/auth";
 import { uploadBase64 } from "@/lib/cloudinary";
 
 export async function POST(req: NextRequest) {
+  // Event capturing is closed.
+  if (true as boolean) {
+    return NextResponse.json(
+      { message: "Thank you for your Impactful contribution, The event capturing currently closed." },
+      { status: 403 }
+    );
+  }
   try {
     await connectDB();
     const session = getSessionFromRequest(req);

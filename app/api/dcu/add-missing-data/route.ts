@@ -91,6 +91,13 @@ export async function GET(req: NextRequest) {
 // school-completion counts, payment eligibility and analytics graphs all
 // update automatically — no separate code path for that.
 export async function POST(req: NextRequest) {
+  // Event capturing is closed.
+  if (true as boolean) {
+    return NextResponse.json(
+      { message: "Thank you for your Impactful contribution, The event capturing currently closed." },
+      { status: 403 }
+    );
+  }
   await connectDB();
   const dcu = await requireDcuUser(req);
   if (!dcu) return NextResponse.json({ message: "Unauthorized" }, { status: 401 });

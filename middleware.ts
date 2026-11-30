@@ -28,6 +28,10 @@ const ROUTE_ROLE_MAP: Array<{ prefix: string; roles: Role[] }> = [
   { prefix: "/admin/dashboard", roles: ["SuperAdmin"] },
 ];
 
+// Event capturing is closed. These screens show the "capturing closed" message.
+// /districtchampionship is not affected.
+const CLOSED_PREFIXES = ["/checkin", "/event", "/dcu/add-missing-data"];
+
 const PUBLIC_PATHS = ["/login", "/signup", "/forgot-password", "/admin/login"];
 
 async function getSession(token: string | undefined) {
@@ -44,6 +48,10 @@ export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const token = req.cookies.get("io_session")?.value;
   const session = await getSession(token);
+
+  if (CLOSED_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"))) {
+    return NextResponse.redirect(new URL("/event-closed", req.url));
+  }
 
   const isPublicPath = PUBLIC_PATHS.some(
     (p) => pathname === p || pathname.startsWith(p + "/")
