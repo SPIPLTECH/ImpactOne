@@ -28,6 +28,33 @@ const SECTIONS: [Section, string][] = [
   ["mkcl", "MKCL Yearly Targets"],
 ];
 
+// Accent per tab: Score summary, District Excellence, Race to Recognition, MKCL
+const TAB_COLORS = [
+  { color: "#e8003f", tint: "#ffe9ee" },
+  { color: "#1b6e66", tint: "#e2f3f0" },
+  { color: "#375a8f", tint: "#e7eef9" },
+  { color: "#977022", tint: "#f7efdf" },
+];
+
+const CSS = `
+.dpv-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #ececf1;border-radius:16px;padding:12px 16px;box-shadow:0 1px 2px rgba(20,20,40,.04),0 6px 18px rgba(20,20,40,.05)}
+.dpv-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8a8a96;margin-right:4px}
+.dpv-track{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#f1f2f5;border-radius:12px}
+.dpv-pill{border:0;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;color:#4a4a55;background:transparent;padding:8px 14px;border-radius:9px;display:inline-flex;align-items:center;gap:7px;transition:background .15s,color .15s}
+.dpv-pill:hover{background:rgba(255,255,255,.75);color:#1a1a1f}
+.dpv-pill.on{background:#e8003f;color:#fff;box-shadow:0 4px 12px rgba(232,0,63,.28)}
+.dpv-rankbig{font-size:12px;font-weight:800;color:#b0002f;background:#ffe9ee;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.dpv-head{background:#fff;border:1px solid #ececf1;border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(20,20,40,.04),0 6px 18px rgba(20,20,40,.05)}
+.dpv-stat{background:#fafafc;border:1px solid #ececf1;border-top:3px solid;border-radius:12px;padding:9px 14px;min-width:170px}
+.dpv-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:#fff;border:1px solid #ececf1;border-radius:14px;box-shadow:0 1px 2px rgba(20,20,40,.04)}
+.dpv-tab{--c:#e8003f;--t:#ffe9ee;border:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;color:#4a4a55;background:transparent;padding:10px 16px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,color .15s}
+.dpv-tab:hover{background:var(--t);color:var(--c)}
+.dpv-tab.on{background:var(--c);color:#fff;box-shadow:0 6px 14px -4px var(--c)}
+.dpv-dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.dpv-tab.on .dpv-dot{background:#fff}
+.dpv-hint{text-align:center;color:#7b7b88;font-size:14px;padding:30px 16px;background:#fff;border:1px dashed #dcdde3;border-radius:16px}
+`;
+
 // tabbed = true (portal "Points Calculations"): after picking a district, the four
 // sections are tabs and a section's details appear only once its tab is clicked.
 export default function DistrictPointsView({
@@ -50,54 +77,71 @@ export default function DistrictPointsView({
   const show = (k: Section) => !tabbed || section === k;
 
   return (
-    <div style={{ maxWidth: 1000 }}>
-      <div style={{ position: "sticky", top: stickyTop, zIndex: 15, background: "#f4f5f7", padding: "4px 0 12px", display: "flex", gap: 10, flexWrap: "wrap" }}>
-        {DISTRICTS.map((d) => (
-          <button
-            key={d}
-            className="btn-mini"
-            style={{ background: district === d ? "#e8003f" : "#eee", color: district === d ? "#fff" : "#333" }}
-            onClick={() => setDistrict(d)}
-          >
-            {d}
-          </button>
-        ))}
+    <div style={{ maxWidth: 1180 }}>
+      <style>{CSS}</style>
+
+      {/* District picker, pinned under the page title */}
+      <div style={{ position: "sticky", top: stickyTop, zIndex: 15, background: "#f4f5f7", padding: "0 12px 14px", margin: "0 -12px" }}>
+        <div className="dpv-panel">
+          <span className="dpv-label">District</span>
+          <div className="dpv-track">
+            {DISTRICTS.map((d) => (
+              <button key={d} className={"dpv-pill" + (district === d ? " on" : "")} onClick={() => setDistrict(d)}>
+                {d}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {!s && <div className="empty-note">Choose a district to see how its points and marks were calculated.</div>}
+      {!s && <div className="dpv-hint">Choose a district above to see how its points and marks were calculated.</div>}
 
       {s && (
         <>
-          <div className="admin-panel-block" style={block}>
-            <div style={{ fontSize: 13, color: "#888" }}>Regional Championship 2026 | District Calculations</div>
-            <h1 style={{ fontSize: 26, margin: "4px 0 6px", color: "#e8003f" }}>{district}</h1>
-            <div style={{ fontSize: 16, color: "#222", fontWeight: 600 }}>
-              Rank {s.rank} of 6 | {m2(s.total)} out of 1,200
+          {/* District header: rank, total and the three criterion totals */}
+          <div className="dpv-head" style={block}>
+            <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+              <div style={{ flex: "1 1 220px" }}>
+                <div style={{ fontSize: 26, fontWeight: 800, color: "#1a1a1f", lineHeight: 1.1 }}>{district}</div>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
+                  <span className="dpv-rankbig">Rank {s.rank} of 6</span>
+                  <span style={{ fontSize: 15, fontWeight: 700, color: "#1a1a1f" }}>
+                    {m2(s.total)} <span style={{ color: "#9a9aa8", fontWeight: 600 }}>/ 1,200</span>
+                  </span>
+                </div>
+              </div>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                {s.summary.map((c, i) => (
+                  <div key={c.name} className="dpv-stat" style={{ borderTopColor: TAB_COLORS[i + 1].color }}>
+                    <div style={{ fontSize: 11.5, fontWeight: 700, color: "#6b6b78" }}>{SECTIONS[i + 1][1]}</div>
+                    <div style={{ fontSize: 18, fontWeight: 800, color: TAB_COLORS[i + 1].color, marginTop: 2 }}>
+                      {m2(c.marks)} <span style={{ fontSize: 12, color: "#9a9aa8", fontWeight: 600 }}>/ {n(c.outOf)}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
           {tabbed && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, padding: 6, marginBottom: 18, background: "#fff", borderRadius: 14, border: "1px solid #ececf1" }}>
-              {SECTIONS.map(([k, label]) => {
-                const on = section === k;
-                return (
-                  <button
-                    key={k}
-                    onClick={() => setSection(k)}
-                    style={{
-                      border: 0, cursor: "pointer", padding: "10px 18px", borderRadius: 10, fontSize: 14, fontWeight: 700, fontFamily: "inherit",
-                      background: on ? "#e8003f" : "#f4f5f7", color: on ? "#fff" : "#333",
-                      boxShadow: on ? "0 4px 12px rgba(232,0,63,.3)" : "none",
-                    }}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
+            <div className="dpv-tabs" style={{ marginBottom: 16 }}>
+              {SECTIONS.map(([k, label], i) => (
+                <button
+                  key={k}
+                  className={"dpv-tab" + (section === k ? " on" : "")}
+                  style={{ "--c": TAB_COLORS[i].color, "--t": TAB_COLORS[i].tint } as React.CSSProperties}
+                  onClick={() => setSection(k)}
+                >
+                  <span className="dpv-dot" />
+                  {label}
+                </button>
+              ))}
             </div>
           )}
 
-          {tabbed && !section && <div className="empty-note">Click a tab above to see {district}&rsquo;s details.</div>}
+          {tabbed && !section && (
+            <div className="dpv-hint">Choose one of the tabs above to see {district}&rsquo;s detailed calculation.</div>
+          )}
 
           {show("summary") && <div className="admin-panel-block" style={block}>
             <h2 style={h2}>Score summary</h2>

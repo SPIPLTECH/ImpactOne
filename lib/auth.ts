@@ -30,6 +30,6 @@ export function getSessionFromRequest(req: NextRequest): SessionPayload | null {
 }
 
 // Roles that can see the Regional Championship data (points, district marking, approved events/media).
-export const REGIONAL_VIEW_ROLES = ["DCU", "MRCU", "RegionalCoordinator", "ZonalCoordinator", "PortalMentor"];
+export const REGIONAL_VIEW_ROLES = ["DCU", "MRCU", "RegionalCoordinator", "ZonalCoordinator", "PortalMentor", "SuperAdmin"];
 // Read-only "portal" logins (Regional Coordinator, Zonal Coordinator, Mentor).
 export const PORTAL_ROLES = ["RegionalCoordinator", "ZonalCoordinator", "PortalMentor"];

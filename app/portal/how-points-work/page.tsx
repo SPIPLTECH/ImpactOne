@@ -11,7 +11,7 @@ function Body() {
 
 export default function PortalHowPointsWorkPage() {
   return (
-    <PortalShell title="How Points Work" subtitle="Regional Championship 2026 | Calculation methodology of the 1,200 marks">
+    <PortalShell title="How Points Work">
       <Body />
     </PortalShell>
   );

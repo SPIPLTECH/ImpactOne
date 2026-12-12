@@ -20,7 +20,7 @@ function Body() {
 
 export default function PortalPointsCalculationsPage() {
   return (
-    <PortalShell title="Points Calculations" subtitle="Choose a district, then a tab, to see how its points were calculated">
+    <PortalShell title="Points Calculations">
       <Body />
     </PortalShell>
   );

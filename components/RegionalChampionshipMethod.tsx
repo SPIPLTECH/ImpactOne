@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
+import PointsInfographic from "@/components/PointsInfographic";
 
 // Content below is the Regional Championship 2026 – Calculation Methodology
 // document, reproduced as written. Shared by the DCU and MRCU portals.
@@ -66,27 +67,9 @@ function Table({ head, rows, boldLast }: { head: string[]; rows: ReactNode[][]; 
 
 export default function RegionalChampionshipMethod() {
   return (
-    <div style={{ maxWidth: 900 }}>
+    <div style={{ maxWidth: 1280 }}>
       <div className="admin-panel-block" style={box}>
-        <h1 style={{ fontSize: 24, margin: "0 0 4px", color: "#e8003f" }}>Regional Championship 2026</h1>
-        <div style={{ fontSize: 15, color: "#666" }}>Calculation Methodology</div>
-      </div>
-
-      <div className="admin-panel-block" style={box}>
-        <h2 style={h2}>How the 1,200 marks are made up</h2>
-        <p style={p}>
-          Every district (DCU) is scored out of 1,200 marks across three criteria. The district with the highest total is ranked 1st.
-        </p>
-        <Table
-          head={["Criterion", "What it measures", "Marks"]}
-          boldLast
-          rows={[
-            ["District Excellence Championship", "The impact created and the people reached, by demographic: schools, students, parents and teachers", "600"],
-            ["Race to Recognition", "How many of the district’s ALCs qualified", "300"],
-            ["MKCL Yearly Targets", "How close the district came to its MKCL targets", "300"],
-            ["Total", "", "1,200"],
-          ]}
-        />
+        <PointsInfographic />
       </div>
 
       <div className="admin-panel-block" style={box}>
@@ -97,17 +80,6 @@ export default function RegionalChampionshipMethod() {
           parents and teachers reached are counts of people: students in schools where seminars were held, parents who attended parent
           meetings, and teachers who attended teacher orientation sessions.
         </p>
-        <Table
-          head={["Item", "Target", "Marks"]}
-          rows={[
-            ["School Seminars", "60% of district schools", "100"],
-            ["Students Reached", "40% of district students", "100"],
-            ["Parents Reached", "40% of district parents", "100"],
-            ["Teachers Reached", "50% of district teachers", "100"],
-            ["Career Guidance", "50% of district schools", "100"],
-            ["Other Events", "60% of district schools", "100"],
-          ]}
-        />
         <p style={p}>Each item is scored in two steps.</p>
 
         <h3 style={h3}>Step 1: Each district&apos;s achievement</h3>
@@ -133,15 +105,6 @@ export default function RegionalChampionshipMethod() {
         <p style={p}>
           ALCs are assessed on four indexes. Each index carries its own weightage based on its importance, and the 300 marks are allocated according to that weightage.
         </p>
-        <Table
-          head={["Index", "Marks"]}
-          rows={[
-            ["Index 1", "150"],
-            ["Index 2", "50"],
-            ["Index 3", "70"],
-            ["Index 4", "30"],
-          ]}
-        />
         <p style={p}>For each index:</p>
         <Formula>
           Qualified % = <Frac top="ALCs qualified" bottom="Total ALCs in the district" />
@@ -154,18 +117,7 @@ export default function RegionalChampionshipMethod() {
 
       <div className="admin-panel-block" style={box}>
         <h2 style={h2}>MKCL Yearly Targets (300 marks)</h2>
-        <p style={p}>Six items of 50 marks each, grouped under three heads.</p>
-        <Table
-          head={["Head", "Item", "Marks"]}
-          rows={[
-            ["Business", "MS-CIT", "50"],
-            ["Business", "KLiC", "50"],
-            ["Footfall", "MOM", "50"],
-            ["Footfall", "AI Masterclass", "50"],
-            ["Marketing", "ODOT 1", "50"],
-            ["Marketing", "ODOT 2", "50"],
-          ]}
-        />
+        <p style={p}>Six items of 50 marks each, grouped under three heads: Business, Footfall and Marketing.</p>
 
         <h3 style={h3}>KLiC, MOM, AI Masterclass, ODOT 1 and ODOT 2</h3>
         <Formula>

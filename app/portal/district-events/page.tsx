@@ -11,7 +11,7 @@ function Body() {
 
 export default function PortalDistrictEventsPage() {
   return (
-    <PortalShell title="District-wise Events" subtitle="Approved check-ins and event videos of every district (view only)">
+    <PortalShell title="District-wise Events">
       <Body />
     </PortalShell>
   );

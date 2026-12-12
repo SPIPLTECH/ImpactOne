@@ -26,14 +26,14 @@ export async function GET(req: NextRequest) {
 
     const [checkins, events] = await Promise.all([
       CheckIn.find({ district, status: "approved" })
-        .populate("alcUser", "fullName username")
-        .select("alcUser instituteName photoUrl createdAt")
+        .populate("alcUser", "fullName username alcCenterCode")
+        .select("alcUser alcCenterCode instituteName photoUrl createdAt")
         .sort({ createdAt: -1 })
         .limit(1000)
         .lean(),
       EventSubmission.find({ district, status: "approved" })
-        .populate("alcUser", "fullName username")
-        .select("alcUser instituteName eventType classOfStudents specifyEvent presentCount video createdAt")
+        .populate("alcUser", "fullName username alcCenterCode")
+        .select("alcUser alcCenterCode instituteName eventType classOfStudents specifyEvent presentCount video createdAt")
         .sort({ createdAt: -1 })
         .limit(1000)
         .lean(),
@@ -45,6 +45,7 @@ export async function GET(req: NextRequest) {
       checkins: checkins.map((c: any) => ({
         _id: c._id,
         alcUser: c.alcUser,
+        alcCode: c.alcCenterCode || c.alcUser?.alcCenterCode || "",
         instituteName: c.instituteName,
         createdAt: c.createdAt,
         hasPhoto: !!c.photoUrl,
@@ -53,6 +54,7 @@ export async function GET(req: NextRequest) {
       events: events.map((e: any) => ({
         _id: e._id,
         alcUser: e.alcUser,
+        alcCode: e.alcCenterCode || e.alcUser?.alcCenterCode || "",
         instituteName: e.instituteName,
         eventType: e.eventType,
         classOfStudents: e.classOfStudents,

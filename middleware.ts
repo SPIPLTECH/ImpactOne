@@ -29,7 +29,7 @@ const ROUTE_ROLE_MAP: Array<{ prefix: string; roles: Role[] }> = [
   { prefix: "/dcu", roles: ["DCU"] },
   { prefix: "/mrcu", roles: ["MRCU"] },
   { prefix: "/admin/dashboard", roles: ["SuperAdmin"] },
-  { prefix: "/portal", roles: ["RegionalCoordinator", "ZonalCoordinator", "PortalMentor"] },
+  { prefix: "/portal", roles: ["RegionalCoordinator", "ZonalCoordinator", "PortalMentor", "SuperAdmin"] },
 ];
 
 // Event capturing is closed. These screens show the "capturing closed" message.
