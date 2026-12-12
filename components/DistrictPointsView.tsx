@@ -20,10 +20,34 @@ function Wrap({ children }: { children: React.ReactNode }) {
   return <div style={{ overflowX: "auto" }}>{children}</div>;
 }
 
-export default function DistrictPointsView({ stickyTop = 0, initialDistrict = "" }: { stickyTop?: number; initialDistrict?: string }) {
-  const [picked, setDistrict] = useState("");
+type Section = "summary" | "excellence" | "race" | "mkcl";
+const SECTIONS: [Section, string][] = [
+  ["summary", "Score summary"],
+  ["excellence", "District Excellence Championship"],
+  ["race", "Race to Recognition"],
+  ["mkcl", "MKCL Yearly Targets"],
+];
+
+// tabbed = true (portal "Points Calculations"): after picking a district, the four
+// sections are tabs and a section's details appear only once its tab is clicked.
+export default function DistrictPointsView({
+  stickyTop = 0,
+  initialDistrict = "",
+  tabbed = false,
+}: {
+  stickyTop?: number;
+  initialDistrict?: string;
+  tabbed?: boolean;
+}) {
+  const [picked, setPicked] = useState("");
+  const [section, setSection] = useState<Section | "">("");
   const district = picked || (DISTRICTS.includes(initialDistrict) ? initialDistrict : "");
   const s = district ? REGIONAL_SCORES[district] : null;
+  const setDistrict = (d: string) => {
+    setPicked(d);
+    setSection("");
+  };
+  const show = (k: Section) => !tabbed || section === k;
 
   return (
     <div style={{ maxWidth: 1000 }}>
@@ -52,7 +76,30 @@ export default function DistrictPointsView({ stickyTop = 0, initialDistrict = ""
             </div>
           </div>
 
-          <div className="admin-panel-block" style={block}>
+          {tabbed && (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, padding: 6, marginBottom: 18, background: "#fff", borderRadius: 14, border: "1px solid #ececf1" }}>
+              {SECTIONS.map(([k, label]) => {
+                const on = section === k;
+                return (
+                  <button
+                    key={k}
+                    onClick={() => setSection(k)}
+                    style={{
+                      border: 0, cursor: "pointer", padding: "10px 18px", borderRadius: 10, fontSize: 14, fontWeight: 700, fontFamily: "inherit",
+                      background: on ? "#e8003f" : "#f4f5f7", color: on ? "#fff" : "#333",
+                      boxShadow: on ? "0 4px 12px rgba(232,0,63,.3)" : "none",
+                    }}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {tabbed && !section && <div className="empty-note">Click a tab above to see {district}&rsquo;s details.</div>}
+
+          {show("summary") && <div className="admin-panel-block" style={block}>
             <h2 style={h2}>Score summary</h2>
             <Wrap>
               <table className="data-table">
@@ -82,9 +129,9 @@ export default function DistrictPointsView({ stickyTop = 0, initialDistrict = ""
                 </tbody>
               </table>
             </Wrap>
-          </div>
+          </div>}
 
-          <div className="admin-panel-block" style={block}>
+          {show("excellence") && <div className="admin-panel-block" style={block}>
             <h2 style={h2}>District Excellence Championship</h2>
             <p style={note}>Achievement = Actual ÷ Target. Marks = (Achievement ÷ Best district’s achievement) × 100.</p>
             <Wrap>
@@ -119,9 +166,9 @@ export default function DistrictPointsView({ stickyTop = 0, initialDistrict = ""
                 </tbody>
               </table>
             </Wrap>
-          </div>
+          </div>}
 
-          <div className="admin-panel-block" style={block}>
+          {show("race") && <div className="admin-panel-block" style={block}>
             <h2 style={h2}>Race to Recognition</h2>
             <p style={note}>Qualified % = ALCs qualified ÷ Total ALCs. Marks = Qualified % × Index marks.</p>
             <Wrap>
@@ -156,9 +203,9 @@ export default function DistrictPointsView({ stickyTop = 0, initialDistrict = ""
                 </tbody>
               </table>
             </Wrap>
-          </div>
+          </div>}
 
-          <div className="admin-panel-block" style={block}>
+          {show("mkcl") && <div className="admin-panel-block" style={block}>
             <h2 style={h2}>MKCL Yearly Targets</h2>
             <p style={note}>
               Achievement = Actual ÷ Target, counted up to 100%. Marks = Achievement × 50. MS-CIT uses the average of three seasons.
@@ -191,7 +238,7 @@ export default function DistrictPointsView({ stickyTop = 0, initialDistrict = ""
                 </tbody>
               </table>
             </Wrap>
-          </div>
+          </div>}
         </>
       )}
     </div>

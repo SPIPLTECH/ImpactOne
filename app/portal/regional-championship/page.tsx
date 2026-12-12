@@ -1,12 +1,6 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import PortalShell from "@/components/PortalShell";
-import RegionalChampionshipHub from "@/components/RegionalChampionshipHub";
-
+// Old link: this menu item is now "Points Calculations".
 export default function PortalRegionalChampionshipPage() {
-  return (
-    <PortalShell title="Regional Championship" subtitle="Points methodology, district-wise marking and approved district events">
-      <RegionalChampionshipHub />
-    </PortalShell>
-  );
+  redirect("/portal/points-calculations");
 }

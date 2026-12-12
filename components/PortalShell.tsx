@@ -2,7 +2,7 @@
 
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState, ReactNode } from "react";
-import { LayoutGrid, Trophy, LogOut } from "lucide-react";
+import { LayoutGrid, BookOpen, Calculator, Video, LogOut } from "lucide-react";
 
 const ROLE_LABEL: Record<string, string> = {
   RegionalCoordinator: "Regional Coordinator",
@@ -12,7 +12,9 @@ const ROLE_LABEL: Record<string, string> = {
 
 const NAV = [
   { href: "/portal/overview", label: "Overview", Icon: LayoutGrid },
-  { href: "/portal/regional-championship", label: "Regional Championship", Icon: Trophy },
+  { href: "/portal/how-points-work", label: "How Points Work", Icon: BookOpen },
+  { href: "/portal/points-calculations", label: "Points Calculations", Icon: Calculator },
+  { href: "/portal/district-events", label: "District-wise Events", Icon: Video },
 ];
 
 const CSS = `
