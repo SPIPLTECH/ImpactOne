@@ -67,24 +67,48 @@ export default function RegionalChampionshipHub() {
 
   return (
     <div>
-      <div
-        ref={rowRef}
-        style={{ position: "sticky", top: topH - 8, zIndex: 20, background: BG, display: "flex", gap: 10, padding: "4px 0 12px", flexWrap: "wrap" }}
-      >
-        {([
-          ["points", "How Points Work"],
-          ["marking", "District-wise Points and Marking"],
-          ["events", "District-wise Events"],
-        ] as const).map(([k, label]) => (
-          <button
-            key={k}
-            className="btn-mini"
-            style={{ background: view === k ? "#e8003f" : "#eee", color: view === k ? "#fff" : "#333" }}
-            onClick={() => setView(k)}
-          >
-            {label}
-          </button>
-        ))}
+      <div ref={rowRef} style={{ position: "sticky", top: topH - 8, zIndex: 20, background: BG, padding: "4px 0 14px" }}>
+        {/* One tab bar with a light-red background; the selected tab is solid red */}
+        <div
+          style={{
+            display: "inline-flex",
+            flexWrap: "wrap",
+            gap: 6,
+            padding: 6,
+            background: "#ffe3ea",
+            borderRadius: 14,
+            border: "1px solid #ffc9d6",
+          }}
+        >
+          {([
+            ["points", "How Points Work"],
+            ["marking", "District-wise Points and Marking"],
+            ["events", "District-wise Events"],
+          ] as const).map(([k, label]) => {
+            const on = view === k;
+            return (
+              <button
+                key={k}
+                onClick={() => setView(k)}
+                style={{
+                  border: 0,
+                  cursor: "pointer",
+                  padding: "10px 20px",
+                  borderRadius: 10,
+                  fontSize: 14,
+                  fontWeight: 700,
+                  fontFamily: "inherit",
+                  background: on ? "#e8003f" : "transparent",
+                  color: on ? "#fff" : "#8a1233",
+                  boxShadow: on ? "0 4px 12px rgba(232,0,63,.35)" : "none",
+                  transition: "background .15s, color .15s",
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
       </div>
       {view === "points" && <RegionalChampionshipMethod />}
       {view === "marking" && <DistrictPointsView stickyTop={topH - 8 + rowH} initialDistrict={startDistrict} />}
