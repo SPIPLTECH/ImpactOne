@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarDays, CheckCircle2, ChevronDown, GraduationCap, Image as ImageIcon, Lock, MapPin, Users, Video } from "lucide-react";
+import LoadingDots from "@/components/LoadingDots";
 import { CommentComposer, CommentThread, type CComment, type Me } from "@/components/MediaComments";
 
 const DISTRICTS = ["Nagpur", "Wardha", "Chandrapur", "Bhandara", "Gondiya", "Gadchiroli"];
@@ -465,7 +466,11 @@ export default function DistrictEventsView({ stickyTop = 0 }: { stickyTop?: numb
 
       {district && (
         <>
-          {loading && <div className="dev-empty">Loading {district}...</div>}
+          {loading && (
+            <div className="dev-empty">
+              <LoadingDots label={`Loading ${district} events`} />
+            </div>
+          )}
           {!loading && error && (
             <div className="dev-empty" style={{ color: "#c0002f" }}>
               {error}
