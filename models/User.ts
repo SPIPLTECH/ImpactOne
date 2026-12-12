@@ -10,7 +10,7 @@ const UserSchema = new Schema(
     password: { type: String, required: true }, // hashed
     role: {
       type: String,
-      enum: ["ALC", "Intern", "Mentor", "DCU", "MRCU", "SuperAdmin"],
+      enum: ["ALC", "Intern", "Mentor", "DCU", "MRCU", "SuperAdmin", "RegionalCoordinator", "ZonalCoordinator", "PortalMentor"],
       required: true,
     },
     district: { type: String, index: true }, // required for ALC, Mentor, DCU

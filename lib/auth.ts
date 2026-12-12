@@ -6,7 +6,7 @@ const SECRET = process.env.NEXTAUTH_SECRET || "dev_secret_change_me";
 export type SessionPayload = {
   id: string;
   username: string;
-  role: "ALC" | "Intern" | "Mentor" | "DCU" | "MRCU" | "SuperAdmin";
+  role: "ALC" | "Intern" | "Mentor" | "DCU" | "MRCU" | "SuperAdmin" | "RegionalCoordinator" | "ZonalCoordinator" | "PortalMentor";
   district?: string;
   alcCenterCode?: string;
 };
@@ -28,3 +28,8 @@ export function getSessionFromRequest(req: NextRequest): SessionPayload | null {
   if (!token) return null;
   return verifySession(token);
 }
+
+// Roles that can see the Regional Championship data (points, district marking, approved events/media).
+export const REGIONAL_VIEW_ROLES = ["DCU", "MRCU", "RegionalCoordinator", "ZonalCoordinator", "PortalMentor"];
+// Read-only "portal" logins (Regional Coordinator, Zonal Coordinator, Mentor).
+export const PORTAL_ROLES = ["RegionalCoordinator", "ZonalCoordinator", "PortalMentor"];

@@ -9,12 +9,18 @@ const ROLE_OPTIONS = [
   { label: "Admin", value: "SuperAdmin" },
   { label: "MRCU", value: "MRCU" },
   { label: "DCU", value: "DCU" },
+  { label: "Regional Coordinator", value: "RegionalCoordinator" },
+  { label: "Zonal Coordinator", value: "ZonalCoordinator" },
+  { label: "Mentor", value: "PortalMentor" },
 ];
 
 const ROUTES: Record<string, string> = {
   SuperAdmin: "/admin/dashboard",
   MRCU: "/mrcu/dashboard",
   DCU: "/dcu/dashboard",
+  RegionalCoordinator: "/portal/overview",
+  ZonalCoordinator: "/portal/overview",
+  PortalMentor: "/portal/overview",
 };
 
 export default function AdminLoginPage() {
@@ -112,7 +118,7 @@ export default function AdminLoginPage() {
           <input
             className="admin-field"
             type="text"
-            placeholder={role === "DCU" ? "e.g. dcu_nagpur" : "Username"}
+            placeholder={role === "DCU" ? "e.g. dcu_nagpur" : role.endsWith("Coordinator") || role === "PortalMentor" ? "Email (e.g. rc@mkcl.org)" : "Username"}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
           />

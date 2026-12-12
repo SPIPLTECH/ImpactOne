@@ -5,6 +5,7 @@ import { useEffect, useState, ReactNode } from "react";
 
 const NAV_ITEMS: { key: string; label: string; href: string }[] = [
   { key: "dashboard", label: "Home", href: "/dcu/dashboard" },
+  { key: "regional-championship", label: "Regional Championship", href: "/dcu/regional-championship" },
   { key: "alc-interns-accounts", label: "ALC/Intern Accounts", href: "/dcu/alc-interns-accounts" },
   { key: "add-missing-data", label: "Add ALC Missing Data", href: "/dcu/add-missing-data" },
   { key: "checkins", label: "Check-in Submissions", href: "/dcu/checkins" },

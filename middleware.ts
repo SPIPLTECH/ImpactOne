@@ -5,7 +5,7 @@ const SECRET = new TextEncoder().encode(
   process.env.NEXTAUTH_SECRET || "dev_secret_change_me"
 );
 
-type Role = "ALC" | "Intern" | "Mentor" | "DCU" | "MRCU" | "SuperAdmin";
+type Role = "ALC" | "Intern" | "Mentor" | "DCU" | "MRCU" | "SuperAdmin" | "RegionalCoordinator" | "ZonalCoordinator" | "PortalMentor";
 
 const ROLE_DASHBOARD: Record<Role, string> = {
   ALC: "/dashboard",
@@ -14,6 +14,9 @@ const ROLE_DASHBOARD: Record<Role, string> = {
   DCU: "/dcu/dashboard",
   MRCU: "/mrcu/dashboard",
   SuperAdmin: "/admin/dashboard",
+  RegionalCoordinator: "/portal/overview",
+  ZonalCoordinator: "/portal/overview",
+  PortalMentor: "/portal/overview",
 };
 
 // Which roles are allowed on which protected path prefixes.
@@ -26,6 +29,7 @@ const ROUTE_ROLE_MAP: Array<{ prefix: string; roles: Role[] }> = [
   { prefix: "/dcu", roles: ["DCU"] },
   { prefix: "/mrcu", roles: ["MRCU"] },
   { prefix: "/admin/dashboard", roles: ["SuperAdmin"] },
+  { prefix: "/portal", roles: ["RegionalCoordinator", "ZonalCoordinator", "PortalMentor"] },
 ];
 
 // Event capturing is closed. These screens show the "capturing closed" message.
@@ -72,7 +76,7 @@ export async function middleware(req: NextRequest) {
   if (matchedRoute) {
     // Not logged in (or invalid/expired session) -> force login
     if (!session) {
-      const loginUrl = new URL("/login", req.url);
+      const loginUrl = new URL(pathname.startsWith("/portal") ? "/admin/login" : "/login", req.url);
       loginUrl.searchParams.set("next", pathname);
       return NextResponse.redirect(loginUrl);
     }
@@ -94,6 +98,7 @@ export const config = {
     "/mentor-dashboard/:path*",
     "/dcu/:path*",
     "/mrcu/:path*",
+    "/portal/:path*",
     "/admin/:path*",
     "/login",
     "/signup",

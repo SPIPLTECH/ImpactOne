@@ -80,6 +80,9 @@ export default function MrcuDashboardPage() {
         <a className="admin-nav-item active" onClick={() => router.push("/mrcu/dashboard")}>
           Combined Dashboard
         </a>
+        <a className="admin-nav-item" onClick={() => router.push("/mrcu/regional-championship")}>
+          Regional Championship
+        </a>
         <a className="admin-nav-item" onClick={() => router.push("/mrcu/district-wise")}>
           District-wise
         </a>
