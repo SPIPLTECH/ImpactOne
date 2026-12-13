@@ -83,13 +83,6 @@ export default function PortalOverviewPage() {
             </div>
 
             <div style={{ flex: 1, position: "relative" }}>
-              {/* Dashed grid lines */}
-              <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: plotH, pointerEvents: "none" }}>
-                {GRID.map((g) => (
-                  <div key={g} style={{ position: "absolute", left: 0, right: 0, bottom: px(g), borderTop: "2px dashed #dedee3" }} />
-                ))}
-              </div>
-
               <div style={{ position: "relative", display: "flex", gap: 6 }}>
                 {/* Maximum marks bar */}
                 {column(
@@ -114,7 +107,7 @@ export default function PortalOverviewPage() {
                     <>
                       <div
                         style={{
-                          position: "absolute", inset: 0, border: "2px dashed #c4c4ca", borderBottom: 0,
+                          position: "absolute", inset: 0,
                           borderRadius: "6px 6px 0 0", background: "#f7f7f8",
                         }}
                       />
